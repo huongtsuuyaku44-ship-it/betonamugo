@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chào! やさしいベトナム語 | 日本人のための無料ベトナム語入門</title>
+<meta name="description" content="日本人のための無料ベトナム語入門アプリ。6つの声調、アルファベット、カタカナ読みの目安、あいさつ・レストラン・買い物・交通・職場の会話、単語カード、クイズ。">
+<meta property="og:title" content="Chào! やさしいベトナム語">
+<meta property="og:description" content="日本人のための無料ベトナム語入門。声調・発音・会話・単語カード・クイズ。">
+<meta property="og:image" content="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b8231b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and clear, like a good textbook made into an app
+   IDEA a Vietnamese-Japanese study notebook where every syllable wears its tone colour
+   PICTURE six large tone-contour tiles (ma, mà, má, mả, mã, mạ) you tap to hear
+   COLOUR lacquer red band, white paper, gold accent; six fixed tone colours used everywhere
+   TYPE Be Vietnam Pro 800 for Vietnamese, Noto Sans JP for Japanese
+   LAYOUT red header with tabs; content up to 1100px; phone: tabs become a bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--ink:light-dark(#1b1618,#f3eeea);--mute:light-dark(#6b6166,#b3a9ad);--line:light-dark(#ebe4e0,#2f2a2d);--card:light-dark(#fbf7f4,#1d1a1d);--red:light-dark(#b8231b,#d8453b);--red2:light-dark(#8f1812,#a52a22);--gold:#f3c11b;--ok:light-dark(#0f8a4a,#3ccf7f);--ng:light-dark(#c02a2a,#ff6b6b);
+--t0:light-dark(#5f6670,#b9c0c9);--t1:light-dark(#1f63c9,#6ea8ff);--t2:light-dark(#d4261f,#ff6a5e);--t3:light-dark(#7b3fc4,#b98bff);--t4:light-dark(#c77700,#ffb340);--t5:light-dark(#0b7d68,#3fd1b4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+.vi,ruby{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--red);color:#fff;padding:18px max(4vw,16px,env(safe-area-inset-left)) 0}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font:800 30px/1.05 "Be Vietnam Pro",sans-serif;letter-spacing:-.02em}
+.logo b{color:var(--gold)}
+.top p{margin:0;opacity:.9;font-size:14px;flex:1 1 220px}
+.kbtn{background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px}
+.kbtn[aria-pressed=true]{background:var(--gold);color:#2a1a00}
+nav{max-width:1100px;margin:14px auto 0;display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:700;display:flex;gap:8px;align-items:center;opacity:.85}
+nav a svg{width:20px;height:20px}
+nav a[aria-current=page]{background:var(--bg);color:var(--red);opacity:1}
+main{max-width:1100px;margin:auto;padding:24px max(4vw,16px) 64px}
+section[hidden]{display:none}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:36px 0 10px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.small{font-size:13px;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.say{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;flex:none}
+.say svg{width:20px;height:20px}
+.say:active{transform:scale(.94)}
+/* tone tiles */
+.tones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tone{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;transition:border-color .2s}
+.tone.on{border-color:currentColor}
+.tone .big{font:800 clamp(40px,6vw,56px)/1 "Be Vietnam Pro",sans-serif;grid-row:span 2}
+.tone .nm{font-weight:700;font-size:15px;color:var(--ink)}
+.tone .ja{font-size:13px;color:var(--mute)}
+.tone svg{grid-column:1/-1;width:100%;height:86px;margin-top:6px}
+.tone .tip{grid-column:1/-1;font-size:14px;color:var(--ink)}
+.grid5 line{stroke:var(--line);stroke-width:1}
+.tone path.c{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:0}
+.tone.on path.c{animation:draw .7s ease-out}
+@keyframes draw{from{stroke-dashoffset:400}}
+@media(prefers-reduced-motion:reduce){.tone.on path.c{animation:none}.card{transition:none!important}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;background:currentColor}
+.c0{color:var(--t0)}.c1{color:var(--t1)}.c2{color:var(--t2)}.c3{color:var(--t3)}.c4{color:var(--t4)}.c5{color:var(--t5)}
+/* ruby lines */
+.line{font-size:24px;line-height:2.3;font-weight:600}
+ruby{margin-right:.32em;ruby-position:over}
+rt{font:400 12px/1 "Noto Sans JP",sans-serif;color:var(--mute);letter-spacing:0}
+.nokana rt{visibility:hidden}
+.reader{display:flex;gap:8px;flex-wrap:wrap}
+.reader input{flex:1 1 240px;font:16px "Be Vietnam Pro",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.pill{background:var(--red);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px}
+.pill.alt{background:transparent;color:var(--red);border:2px solid var(--red)}
+.syls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.syl{border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;background:var(--bg);min-width:72px}
+.syl b{display:block;font:800 26px/1.2 "Be Vietnam Pro",sans-serif}
+.syl span{display:block;font-size:12px;color:var(--mute)}
+/* alphabet */
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.abc button{aspect-ratio:1;border-radius:14px;background:var(--card);border:1px solid var(--line);font:800 26px/1 "Be Vietnam Pro",sans-serif;display:grid;place-items:center;align-content:center;gap:4px}
+.abc button small{font:400 11px "Noto Sans JP",sans-serif;color:var(--mute)}
+.abc button.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.abc button.sel small{color:#ffe7e4}
+.abc button.sp{border-color:var(--gold);border-width:2px}
+.detail{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;margin-top:16px}
+.detail .L{font:800 72px/1 "Be Vietnam Pro",sans-serif;color:var(--red);grid-row:span 3}
+.detail .k{font-size:20px;font-weight:700}
+.ex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.v{font:800 18px "Be Vietnam Pro",sans-serif;white-space:nowrap}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+/* greetings */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.word{display:flex;gap:12px;align-items:center;padding:12px 14px}
+.word .line{font-size:22px;line-height:2.1;margin:0}
+.word .ja{font-size:14px;color:var(--mute)}
+.chat{display:grid;gap:12px}
+.msg{display:flex;gap:10px;align-items:flex-start;max-width:640px}
+.msg.r{margin-left:auto;flex-direction:row-reverse;text-align:right}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px 10px}
+.msg.r .bub{background:color-mix(in srgb,var(--gold) 18%,var(--bg))}
+.bub .line{font-size:20px;line-height:2.1;margin:0}
+.bub .ja{font-size:14px;color:var(--mute)}
+.bub button{color:var(--red);font-size:13px;font-weight:700;padding:4px 0}
+.ladder{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.step .lv{font-weight:700;font-size:14px}
+.step .line{font-size:20px;line-height:2.1;margin:0}
+.bar{height:8px;border-radius:4px;background:var(--red);margin-top:4px}
+.note{border-left:4px solid var(--gold);padding:10px 14px;background:color-mix(in srgb,var(--gold) 10%,var(--bg));border-radius:0 12px 12px 0;margin:12px 0}
+/* cards */
+.deck{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.deck button{padding:10px 16px;border-radius:99px;border:1px solid var(--line);min-height:44px;font-weight:700}
+.deck button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stage{perspective:1200px;max-width:560px;margin:auto}
+.card{position:relative;height:min(430px,70svh);transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:22px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.front{background:var(--red);color:#fff;align-items:center;justify-content:center;text-align:center}
+.front .line{font-size:clamp(36px,9vw,54px);line-height:2;font-weight:800}
+.front rt{color:#ffe1dc;font-size:15px}
+.front .hint{position:absolute;bottom:16px;font-size:13px;opacity:.85}
+.front .say{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.2)}
+.back{background:var(--card);transform:rotateY(180deg);overflow:auto;gap:10px}
+.back .m{font-size:28px;font-weight:700;line-height:1.2}
+.back .lab{font-size:12px;color:var(--mute);font-weight:700}
+.back .line{font-size:19px;line-height:2.1;margin:0}
+.cnav{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:560px;margin:14px auto 0;flex-wrap:wrap}
+.prog{height:6px;background:var(--line);border-radius:3px;max-width:560px;margin:12px auto 0;overflow:hidden}
+.prog div{height:100%;background:var(--ok);transition:width .3s}
+/* game */
+.game{max-width:640px;margin:auto}
+.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.hud .chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700}
+.dots{display:flex;gap:4px;flex:1;justify-content:flex-end}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.y{background:var(--ok)}.dots i.n{background:var(--ng)}.dots i.c{background:var(--gold)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+.q .kind{font-size:13px;color:var(--red);font-weight:700}
+.q .prompt{font-size:18px;margin:6px 0 10px}
+.q .line{font-size:clamp(28px,6vw,40px);line-height:2.1;font-weight:800}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.opts button{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 10px;min-height:56px;font-size:17px;font-weight:700}
+.opts button.vi{font-family:"Be Vietnam Pro",sans-serif;font-size:20px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 12%,var(--bg))}
+.fb{min-height:52px;margin-top:12px;font-size:15px}
+.end{text-align:center;padding:30px 16px}
+.end .score{font:800 72px/1 "Be Vietnam Pro",sans-serif;color:var(--red)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:min(92vw,460px);z-index:9;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+@media(max-width:860px){.tones{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+header{padding-top:14px}
+.logo{font-size:24px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--red2);z-index:5;padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0}
+nav a{flex:1;flex-direction:column;gap:2px;padding:8px 2px;font-size:11px;border-radius:12px;justify-content:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.18);color:#fff}
+header{padding-bottom:16px}
+main{padding-bottom:110px}
+.tone{padding:10px;gap:2px 8px}
+.tone .tip{font-size:13px}
+.tone svg{height:64px}
+.detail .L{font-size:56px}
+.step{grid-template-columns:minmax(0,1fr) auto}
+.step .lv{grid-column:1/-1}
+.opts{grid-template-columns:minmax(0,1fr)}
+.toast{bottom:96px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div class="logo">Chào<b>!</b> やさしいベトナム語</div>
+<p>はじめての人のためのベトナム語。色で声調、カタカナで読み方。</p>
+<button class="kbtn" id="kana" aria-pressed="true">ふりがな ON</button>
+</div>
+<nav id="nav">
+<a href="#seicho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 15l4-4 4 3 4-7 6 5"/></svg>声調</a>
+<a href="#moji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19l5-14 5 14M6 14h6M16 9h4v10h-4z"/></svg>文字</a>
+<a href="#tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg>テーマ</a>
+<a href="#card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 012 2v12"/></svg>カード</a>
+<a href="#game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>ゲーム</a>
+</nav>
+</header>
+
+<main id="main">
+<section id="v-seicho">
+<h1>6つの声調で「ma」が6つの意味に</h1>
+<p class="lead">ベトナム語は音の高さの動きで意味が変わります。タイルを押して聞き、グラフの線を声でなぞってみましょう。</p>
+<div class="tones" id="tones"></div>
+<div class="legend" id="legend"></div>
+<h2>文を入れて声調を見る</h2>
+<p class="lead">ベトナム語を入力すると、1音節ずつ声調を色分けします。アプリ内の単語はカタカナも表示します。</p>
+<div class="panel">
+<div class="reader"><input id="rin" value="Xin chào, tôi là người Nhật." aria-label="ベトナム語の文"><button class="pill" id="rgo">分析</button><button class="pill alt" id="rsay">聞く</button></div>
+<div class="syls" id="rout"></div>
+</div>
+<div class="note"><b>日本人向けのコツ</b> 日本語は「高い・低い」の2段階ですが、ベトナム語は「動き」を聞きます。最初は大げさなくらい上げ下げするのが正解です。</div>
+</section>
+
+<section id="v-moji" hidden>
+<h1>アルファベット29文字</h1>
+<p class="lead">文字を押すと、カタカナの目安と口の形のコツが出ます。金色の枠は日本語にない音です。</p>
+<div class="abc" id="abc"></div>
+<div class="panel detail" id="ldet"></div>
+<div class="two">
+<div><h2>2文字で1つの音</h2><div class="scroll"><table><thead><tr><th>綴り</th><th>音</th><th>例</th></tr></thead><tbody id="combo"></tbody></table></div></div>
+<div><h2>語末の子音は「ッ」で止める</h2><div class="scroll"><table><thead><tr><th>語末</th><th>音</th><th>例</th></tr></thead><tbody id="fin"></tbody></table></div>
+<div class="note">c・t・p で終わる語は、日本語の促音「ッ」のように口の形だけ作って息を止めます。「các」は「カック」ではなく「カッ(ク)」。</div></div>
+</div>
+<p class="small">カタカナは北部(ハノイ)発音のおおよその目安です。</p>
+</section>
+
+<section id="v-tema" hidden>
+<div class="deck" id="tchips"></div>
+<h1 id="th1"></h1>
+<p class="lead" id="tlead"></p>
+<div class="words" id="words"></div>
+<h2 id="chath"></h2>
+<p class="lead"><span id="chatlead"></span><button class="pill alt" id="playall" style="min-height:40px;padding:6px 14px;margin-left:6px">会話を通して聞く</button></p>
+<div class="chat" id="chat"></div>
+<div class="note" id="tnote"></div>
+<div id="greetx">
+<h2>人の呼び方:相手との関係で「私」も変わる</h2>
+<p class="lead">ベトナム語には「あなた」にあたる万能な言葉がありません。相手を年齢や関係で呼び分け、自分の呼び方もそれに合わせます。お母さんが子どもに「お母さんがやるね」と言うのと同じ発想です。</p>
+<div class="scroll"><table><thead><tr><th>呼び方</th><th>相手</th><th>そのとき自分は</th></tr></thead><tbody id="pron"></tbody></table></div>
+<h2>丁寧さのはしご</h2>
+<p class="lead">文頭の <b class="vi">Dạ</b>(はい、の丁寧な返事)と文末の <b class="vi">ạ</b> を付けると、ぐっと丁寧になります。</p>
+<div class="ladder" id="ladder"></div>
+<div class="note"><b>文化メモ</b> 初対面で年齢を聞かれるのは失礼ではありません。呼び方を決めるためです。「Năm nay anh bao nhiêu tuổi?(今年おいくつですか)」と聞かれたら気軽に答えましょう。</div>
+</div>
+<button class="pill" id="tnext" style="margin-top:28px">このテーマのカードで復習する</button>
+</section>
+
+<section id="v-card" hidden>
+<h1>単語カード</h1>
+<p class="lead">テーマを選び、カードを押すと裏返ります。意味、例文、文化メモを確認したら「覚えた」へ。</p>
+<div class="deck" id="deck"></div>
+<div class="stage"><div class="card" id="fc" tabindex="0" role="button" aria-label="カードを裏返す"></div></div>
+<div class="prog"><div id="pbar"></div></div>
+<div class="cnav">
+<button class="pill alt" id="cprev">前へ</button>
+<span class="small" id="ccount"></span>
+<button class="pill alt" id="cagain">もう一度</button>
+<button class="pill" id="cgot">覚えた</button>
+</div>
+</section>
+
+<section id="v-game" hidden>
+<div class="game">
+<h1>チャレンジ10問</h1>
+<p class="lead">テーマを選んでスタート。聞き取り、意味、穴うめ、声調、呼び方の5種類。連続正解でボーナス!</p>
+<div class="deck" id="gtop"></div>
+<div class="hud"><span class="chip" id="gsc">0点</span><span class="chip" id="gst">連続 0</span><div class="dots" id="gdots"></div></div>
+<div id="gbox"></div>
+</div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const TN=[
+{vi:'ngang',ja:'平ら',mk:'記号なし',ex:'ma',m:'幽霊',p:[[0,3.5],[1,3.5]],tip:'高めの声でまっすぐ「マー」。'},
+{vi:'huyền',ja:'低く下がる',mk:'à',ex:'mà',m:'でも・しかし',p:[[0,2.6],[1,1.3]],tip:'ため息のように「あ〜あ」と下げる。'},
+{vi:'sắc',ja:'急に上がる',mk:'á',ex:'má',m:'頬・お母さん(南部)',p:[[0,3],[1,5]],tip:'「え?」と聞き返すように上げる。'},
+{vi:'hỏi',ja:'下がって戻る',mk:'ả',ex:'mả',m:'お墓',p:[[0,2.8],[.55,1.2],[1,2.4]],tip:'「ええ〜?」と疑うように下げて上げる。'},
+{vi:'ngã',ja:'喉で切って上がる',mk:'ã',ex:'mã',m:'馬(漢越語)・コード',p:[[0,3],[.4,3.3]],p2:[[.58,3.2],[1,5]],tip:'「あっ↗あ」と喉を一瞬止めて跳ね上げる。'},
+{vi:'nặng',ja:'低く重く止める',mk:'ạ',ex:'mạ',m:'稲の苗',p:[[0,2.4],[.45,1]],stop:1,tip:'お腹をぐっと押されたように短く「マッ」。'}];
+const toneOf=s=>{const d=s.normalize('NFD');return /̀/.test(d)?1:/́/.test(d)?2:/̉/.test(d)?3:/̃/.test(d)?4:/̣/.test(d)?5:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=w=>w.toLowerCase().replace(/[.,!?…:;"“”()]/g,'');
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const KANA={};
+const rb=(vi,k)=>{const a=vi.split(' '),b=(k||'').split(' ');return a.map((w,i)=>{if(b[i])KANA[clean(w)]=KANA[clean(w)]||b[i];return `<ruby class="c${toneOf(w)}">${esc(w)}<rt>${esc(b[i]||'')}</rt></ruby>`}).join('')};
+const say=t=>`<button class="say" data-say="${esc(t)}" aria-label="発音を聞く">${SPK}</button>`;
+
+/* speech */
+let voice=null,warned=false;
+const pick=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^vi/i.test(v.lang))||null}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4200)};
+const speak=(t,done)=>{try{if(!('speechSynthesis' in window))throw 0;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=.8;if(voice)u.voice=voice;if(done)u.onend=done;speechSynthesis.speak(u);if(!voice&&!warned){warned=true;toast('この端末にベトナム語の音声が見つかりません。iPhoneは「設定>アクセシビリティ>読み上げコンテンツ>声」でベトナム語を追加できます。')}}catch(e){toast('この環境では音声を再生できません。カタカナを目安に読んでみましょう。')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}});
+
+/* tones */
+const curve=p=>p.map((q,i)=>(i?'L':'M')+(8+q[0]*184).toFixed(1)+' '+(80-(q[1]-1)*17.5).toFixed(1)).join(' ');
+document.getElementById('tones').innerHTML=TN.map((t,i)=>`<button class="tone c${i}" data-i="${i}"><span class="big">${t.ex}</span><span class="nm">${t.vi} <span class="ja">${t.ja}</span></span><span class="ja">「${t.m}」</span><svg viewBox="0 0 200 88" preserveAspectRatio="none" aria-hidden="true"><g class="grid5">${[1,2,3,4,5].map(n=>`<line x1="0" x2="200" y1="${80-(n-1)*17.5}" y2="${80-(n-1)*17.5}"/>`).join('')}</g><path class="c" d="${curve(t.p)}"/>${t.p2?`<path class="c" d="${curve(t.p2)}"/>`:''}${t.stop?`<line x1="${8+.45*184+10}" x2="${8+.45*184+10}" y1="62" y2="84" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`:''}</svg><span class="tip">${t.tip}</span></button>`).join('');
+document.getElementById('legend').innerHTML=TN.map((t,i)=>`<span class="c${i}"><i></i><span style="color:var(--ink)"><b class="vi">${t.mk}</b> ${t.vi}</span></span>`).join('');
+document.getElementById('tones').addEventListener('click',e=>{const b=e.target.closest('.tone');if(!b)return;document.querySelectorAll('.tone').forEach(x=>x.classList.remove('on'));void b.offsetWidth;b.classList.add('on');speak(TN[b.dataset.i].ex)});
+
+/* alphabet */
+const L=[['a','アー','口を大きく開けて長めの「アー」。','ba','バー','3'],['ă','ア(短)','「ア」を短く切る。後ろに必ず子音が付く。','ăn','アン','食べる'],['â','ア(狭)','口をあまり開けず短く曖昧な「ア」。','ấm','アム','暖かい'],['b','バ','日本語の「バ」とほぼ同じ。','bạn','バン','友達'],['c','カ','息を出さない「カ」。語末では「ッ」で止める。','cá','カー','魚'],['d','ザ','北部は「ザ」、南部は「ヤ」に近い。','da','ザー','肌'],['đ','ダ','日本語の「ダ」。dとは別の文字!','đi','ディー','行く'],['e','エ(広)','口を横に大きく開けて「ア」寄りの「エ」。','em','エム','年下の人'],['ê','エ','日本語の「エ」とほぼ同じ。','tên','テン','名前'],['g','ガ','喉の奥でこするような「ガ」。','gà','ガー','鶏'],['h','ハ','日本語の「ハ」。','hai','ハイ','2'],['i','イ','日本語の「イ」。','ít','イッ','少ない'],['k','カ','cと同じ音。i・e・ê の前で使う。','kem','ケム','アイス'],['l','ラ','英語のL。舌先を上の歯ぐきにつける。','lạnh','ライン','寒い'],['m','マ','日本語の「マ」。','mẹ','メー','母'],['n','ナ','日本語の「ナ」。','nước','ヌオック','水'],['o','オ(広)','口を縦に大きく開けた「ア」寄りの「オ」。','to','トー','大きい'],['ô','オ','唇を丸めた日本語の「オ」。','cô','コー','女性の先生'],['ơ','ウァ','唇を丸めず、のどの奥で「ウ」と「ア」の間。','cơm','コム','ご飯'],['p','プ','ほぼ語末だけ。唇を閉じて「ッ」で止める。','đẹp','デップ','きれい'],['q','クワ','必ず qu の形で「クワ」。','quà','クワー','プレゼント'],['r','ザ','北部は「ザ」、南部は巻き舌の「ラ」。','rau','ザウ','野菜'],['s','サ','北部は「サ」、南部は「シャ」に近い。','sữa','スア','牛乳'],['t','タ','息を出さない「タ」。語末では「ッ」で止める。','tôi','トイ','私'],['u','ウ','唇を丸めて前に突き出す「ウ」。','ngủ','ングー','寝る'],['ư','ウ(平)','唇を横に引いた「ウ」。実は日本語の「ウ」に一番近い!','thư','トゥー','手紙'],['v','ヴ','下唇に上の歯を軽く当てる「ヴ」。','vui','ヴイ','楽しい'],['x','サ','「サ」。北部ではsと同じ音。','xe','セー','車'],['y','イー','長めの「イー」。','y tá','イー ター','看護師']];
+const SP=['ă','â','đ','e','g','o','ơ','u','ư','v','r'];
+document.getElementById('abc').innerHTML=L.map((l,i)=>`<button data-i="${i}" class="${SP.includes(l[0])?'sp':''}">${l[0].toUpperCase()}${l[0]}<small>${l[1]}</small></button>`).join('');
+const showL=i=>{const l=L[i];document.querySelectorAll('#abc button').forEach((b,j)=>b.classList.toggle('sel',j==i));document.getElementById('ldet').innerHTML=`<div class="L vi">${l[0].toUpperCase()}${l[0]}</div><div class="k">「${l[1]}」</div><div>${l[2]}</div><div class="ex">${say(l[3])}<span class="line">${rb(l[3],l[4])}</span><span>${l[5]}</span></div>`};
+document.getElementById('abc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showL(+b.dataset.i);speak(L[b.dataset.i][3])}});
+showL(18);
+const CB=[['ch','チャ','chè','チェー','ベトナムのぜんざい'],['gh','ガ','ghế','ゲー','椅子'],['gi','ザ','giờ','ゾー','時間'],['kh','ハ(喉)','khó','ホー','難しい'],['ng / ngh','ンガ(鼻濁音)','ngon','ンゴン','おいしい'],['nh','ニャ','nhà','ニャー','家'],['ph','ファ','phở','フォー','フォー'],['th','タ(息を強く)','thích','ティック','好き'],['tr','チャ','trà','チャー','お茶'],['qu','クワ','quê','クエー','故郷']];
+document.getElementById('combo').innerHTML=CB.map(c=>`<tr><td class="v">${c[0]}</td><td>${c[1]}</td><td><span class="ex">${say(c[2])}<span class="line" style="font-size:18px">${rb(c[2],c[3])}</span><span class="small">${c[4]}</span></span></td></tr>`).join('');
+const FN=[['-c / -ch','ッ(ク)','các','カッ','〜たち'],['-t','ッ(ト)','một','モッ','1'],['-p','ッ(プ)','gặp','ガップ','会う'],['-ng','ン(グ)','không','ホン','ない'],['-nh','イン','anh','アイン','兄・年上の男性'],['-m','ム(口を閉じる)','cảm','カム','感じる']];
+document.getElementById('fin').innerHTML=FN.map(c=>`<tr><td class="v">${c[0]}</td><td>${c[1]}</td><td><span class="ex">${say(c[2])}<span class="line" style="font-size:18px">${rb(c[2],c[3])}</span><span class="small">${c[4]}</span></span></td></tr>`).join('');
+
+/* greetings */
+const W=[
+{vi:'Xin chào',k:'シン チャオ',ja:'こんにちは',ex:'Xin chào, tôi là Yuki.',exk:'シン チャオ トイ ラー ユキ',exj:'こんにちは、私はユキです。',note:'朝・昼・夜いつでも使えます。慣れてきたら「Chào anh」のように相手の呼び方を付けると自然です。'},
+{vi:'Chào anh',k:'チャオ アイン',ja:'(年上の男性に)こんにちは',ex:'Em chào anh ạ.',exk:'エム チャオ アイン ア',exj:'(年下の私から)こんにちは。',note:'Chào の後ろに相手の呼び方を付けるのがベトナム式。女性なら Chào chị です。'},
+{vi:'Cảm ơn',k:'カム オン',ja:'ありがとう',ex:'Cảm ơn chị nhiều.',exk:'カム オン チ ニエウ',exj:'(お姉さん)本当にありがとう。',note:'nhiều(たくさん)を付けると気持ちが強まります。'},
+{vi:'Không có gì',k:'ホン コー ジー',ja:'どういたしまして',ex:'Không có gì đâu.',exk:'ホン コー ジー ダウ',exj:'いえいえ、なんでもないですよ。',note:'直訳は「何もない」。đâu を付けるとやわらかくなります。'},
+{vi:'Xin lỗi',k:'シン ロイ',ja:'ごめんなさい・すみません',ex:'Xin lỗi, tôi đến muộn.',exk:'シン ロイ トイ デン ムオン',exj:'すみません、遅れました。',note:'謝るときの言葉。お店で人を呼ぶときは Em ơi! や Anh ơi! を使います。'},
+{vi:'Tạm biệt',k:'タム ビエッ',ja:'さようなら',ex:'Tạm biệt, hẹn gặp lại.',exk:'タム ビエッ ヘン ガップ ライ',exj:'さようなら、また会いましょう。',note:'少しあらたまった言い方。友達同士なら Chào nhé!(じゃあね)が気軽です。'},
+{vi:'Hẹn gặp lại',k:'ヘン ガップ ライ',ja:'また会いましょう',ex:'Hẹn gặp lại anh nhé.',exk:'ヘン ガップ ライ アイン ニェ',exj:'また会いましょうね。',note:'nhé は「〜ね」にあたる語尾。日本語の感覚で使えます。'},
+{vi:'Rất vui được gặp anh',k:'ザッ ヴイ ドゥオック ガップ アイン',ja:'お会いできてうれしいです',ex:'Rất vui được gặp chị.',exk:'ザッ ヴイ ドゥオック ガップ チ',exj:'お会いできてうれしいです(女性に)。',note:'「はじめまして」の代わりに使います。最後の anh は相手に合わせて変えます。'},
+{vi:'Bạn tên là gì?',k:'バン テン ラー ジー',ja:'お名前は?',ex:'Em tên là gì?',exk:'エム テン ラー ジー',exj:'(年下の人に)名前は何?',note:'bạn は同年代や友達向け。相手によって anh・chị・em に入れ替えます。'},
+{vi:'Tôi tên là Yuki',k:'トイ テン ラー ユキ',ja:'私の名前はユキです',ex:'Dạ, em tên là Yuki.',exk:'ザ エム テン ラー ユキ',exj:'はい、ユキと申します(年上に)。',note:'tôi は丁寧で中立な「私」。年上の相手には em を使うと親しみが出ます。'},
+{vi:'Tôi là người Nhật',k:'トイ ラー グオイ ニャッ',ja:'私は日本人です',ex:'Tôi là người Nhật Bản.',exk:'トイ ラー グオイ ニャッ バン',exj:'私は日本人です。',note:'người は「人」。người Việt はベトナム人。Nhật Bản は漢字の「日本」から来ています。'},
+{vi:'Anh có khỏe không?',k:'アイン コー ホエ ホン',ja:'お元気ですか?',ex:'Chị có khỏe không?',exk:'チ コー ホエ ホン',exj:'(お姉さん)お元気ですか?',note:'có 〜 không? で「〜ですか?」の疑問文になる、とても便利な形です。'},
+{vi:'Tôi khỏe, cảm ơn',k:'トイ ホエ カム オン',ja:'元気です、ありがとう',ex:'Em khỏe, cảm ơn anh.',exk:'エム ホエ カム オン アイン',exj:'元気です、ありがとうございます。',note:'答えた後に Còn anh?(あなたは?)と聞き返すと会話が続きます。'},
+{vi:'Dạ',k:'ザ',ja:'はい(丁寧)',ex:'Dạ, vâng ạ.',exk:'ザ ヴァン ア',exj:'はい、かしこまりました。',note:'目上の人への返事は Dạ。友達には Ừ(ウー)。北部では vâng も使います。'}];
+const C=[[0,'Em chào anh ạ.','エム チャオ アイン ア','(後輩として)こんにちは。'],[1,'Chào em. Em tên là gì?','チャオ エム エム テン ラー ジー','こんにちは。名前は何ていうの?'],[0,'Dạ, em tên là Yuki. Em là người Nhật.','ザ エム テン ラー ユキ エム ラー グオイ ニャッ','はい、ユキです。日本人です。'],[1,'Rất vui được gặp em. Anh tên là Minh.','ザッ ヴイ ドゥオック ガップ エム アイン テン ラー ミン','会えてうれしいよ。僕はミンです。'],[0,'Anh có khỏe không ạ?','アイン コー ホエ ホン ア','お元気ですか?'],[1,'Anh khỏe, cảm ơn em. Còn em?','アイン ホエ カム オン エム コン エム','元気だよ、ありがとう。ユキは?'],[0,'Dạ, em cũng khỏe. Tạm biệt anh ạ.','ザ エム クン ホエ タム ビエッ アイン ア','はい、私も元気です。失礼します。'],[1,'Tạm biệt em. Hẹn gặp lại!','タム ビエッ エム ヘン ガップ ライ','じゃあね。また会おう!']];
+const mk=a=>a.map(x=>({vi:x[0],k:x[1],ja:x[2],ex:x[3],exk:x[4],exj:x[5],note:x[6]}));
+const T=[
+{id:'aisatsu',ja:'あいさつ',vi:'Chào hỏi',lead:'まずはこの14フレーズ。スピーカーを押してまねしてみましょう。',words:W,chatT:'会話:はじめての出会い',chatL:'ユキ(25歳)が会社の先輩ミン(30歳)にあいさつします。',who:['Y','M'],chat:C,note:'<b>文化メモ</b> ベトナムではお辞儀より、軽い会釈や握手が一般的です。相手の呼び方(anh・chị・em)を付けるだけで、ぐっと感じのよいあいさつになります。',
+bl:[['Rất vui được ___ em.','gặp',['gặp','gà','ăn','đi'],'お会いできてうれしいです。'],['Anh có ___ không?','khỏe',['khỏe','khó','không','kem'],'お元気ですか?'],['Em tên ___ gì?','là',['là','lá','và','gì'],'名前は何?'],['___ ơn anh.','Cảm',['Cảm','Cám','Chào','Xin'],'ありがとうございます。'],['Tôi là người ___.','Nhật',['Nhật','Nhà','Nước','Năm'],'私は日本人です。'],['Xin ___, tôi đến muộn.','lỗi',['lỗi','lời','chào','lại'],'すみません、遅れました。'],['Hẹn gặp ___!','lại',['lại','lạnh','là','rau'],'また会いましょう!']]},
+{id:'nhahang',ja:'レストラン',vi:'Nhà hàng',lead:'食堂やカフェで注文から会計まで。「Cho tôi 〜(〜をください)」が主役です。',words:mk([
+['thực đơn','トゥック ドン','メニュー','Cho anh xem thực đơn.','チョー アイン セム トゥック ドン','メニューを見せてください。','店員を呼ぶときは、手を挙げて「Em ơi!」。黙って待つより声をかけるのが普通です。'],
+['Cho tôi','チョー トイ','〜をください','Cho tôi một bát phở.','チョー トイ モッ バッ フォー','フォーを1杯ください。','注文の基本形は「Cho tôi + 数 + もの」。これだけでほとんど通じます。'],
+['phở bò','フォー ボー','牛肉のフォー','Phở bò ở đây rất ngon.','フォー ボー オー ダイ ザッ ンゴン','ここの牛肉フォーはとてもおいしい。','ハノイのフォーは澄んだスープが特徴。朝ごはんの定番です。鶏肉なら phở gà。'],
+['bánh mì','バイン ミー','バインミー(パン)','Tôi ăn bánh mì mỗi sáng.','トイ アン バイン ミー モイ サン','毎朝バインミーを食べます。','フランス統治時代のパンが由来。屋台で手軽に買える国民食です。'],
+['nước','ヌオック','水・飲み物','Cho tôi một chai nước.','チョー トイ モッ チャイ ヌオック','水を1本ください。','水道水は飲まず、ボトルの水を頼みましょう。'],
+['trà đá','チャー ダー','冷たいお茶','Trà đá ở đây miễn phí.','チャー ダー オー ダイ ミエン フィー','ここの冷たいお茶は無料です。','大衆食堂の定番の飲み物。とても安く、無料の店もあります。'],
+['cà phê sữa đá','カー フェー スア ダー','アイスミルクコーヒー','Cho tôi một cà phê sữa đá.','チョー トイ モッ カー フェー スア ダー','アイスミルクコーヒーを1つください。','練乳入りでとても甘くて濃いのがベトナム式。カフェ文化の代表です。'],
+['không cay','ホン カイ','辛くしないで','Cho tôi món không cay.','チョー トイ モン ホン カイ','辛くない料理をください。','卓上の唐辛子やライムで、自分好みの味に調整するのが一般的です。'],
+['ngon','ンゴン','おいしい','Ngon lắm!','ンゴン ラム','とてもおいしい!','lắm(とても)を後ろに付けます。作った人へのいちばんのほめ言葉です。'],
+['tính tiền','ティン ティエン','お会計','Em ơi, tính tiền.','エム オイ ティン ティエン','すみません、お会計お願い。','支払いは席で。チップの習慣は基本的にありません。']]),
+chatT:'会話:フォー屋で注文',chatL:'客(男性)が若い店員に注文します。店員は年下なので「em」、自分は「anh」です。',who:['客','店'],chat:[
+[0,'Em ơi! Cho anh xem thực đơn.','エム オイ チョー アイン セム トゥック ドン','すみませーん!メニューを見せて。'],
+[1,'Dạ, đây ạ. Anh muốn ăn gì ạ?','ザ ダイ ア アイン ムオン アン ジー ア','はい、どうぞ。何にされますか?'],
+[0,'Cho anh một bát phở bò và một cốc trà đá.','チョー アイン モッ バッ フォー ボー ヴァー モッ コッ チャー ダー','牛肉フォー1杯と、冷たいお茶1つください。'],
+[1,'Anh có ăn rau thơm không ạ?','アイン コー アン ザウ トム ホン ア','ハーブは入れますか?'],
+[0,'Có, nhưng không cay nhé.','コー ニュン ホン カイ ニェ','入れて。でも辛くしないでね。'],
+[0,'Ngon lắm! Em ơi, tính tiền.','ンゴン ラム エム オイ ティン ティエン','とてもおいしい!お会計お願い。'],
+[1,'Dạ, tất cả sáu mươi lăm nghìn ạ.','ザ タッ カー サウ ムオイ ラム ンギン ア','全部で6万5千ドンです。']],
+note:'<b>文化メモ</b> 北部では丼を bát、コップを cốc、南部では tô、ly と言います。値段は「nghìn(千)」単位で言うのが普通です。',
+bl:[['Cho tôi một ___ phở.','bát',['bát','bánh','bàn','bạn'],'フォーを1杯ください。'],['Em ơi, tính ___.','tiền',['tiền','tên','tôi','tết'],'すみません、お会計お願い。'],['Ngon ___!','lắm',['lắm','làm','là','lạnh'],'とてもおいしい!'],['Cho tôi món không ___.','cay',['cay','cây','cà','cao'],'辛くない料理をください。']]},
+{id:'muasam',ja:'買い物',vi:'Mua sắm',lead:'市場やお店で値段を聞いて、交渉して、買うまで。',words:mk([
+['Bao nhiêu tiền?','バオ ニエウ ティエン','いくらですか?','Cái này bao nhiêu tiền?','カイ ナイ バオ ニエウ ティエン','これはいくらですか?','買い物でいちばん使う質問。指をさして「Cái này?」と組み合わせます。'],
+['đắt quá','ダッ クワー','高すぎる','Đắt quá, chị ơi!','ダッ クワー チ オイ','高すぎますよ!','市場では笑顔で言うのがコツ。交渉のスタートの合図です。'],
+['rẻ','ゼー','安い','Cái này rẻ quá!','カイ ナイ ゼー クワー','これはとても安い!','quá は「とても・〜すぎる」。形容詞の後ろに付けます。'],
+['Bớt được không?','ボッ ドゥオック ホン','まけてもらえますか?','Bớt cho em được không ạ?','ボッ チョー エム ドゥオック ホン ア','少しまけてもらえませんか?','市場では交渉が普通。スーパーなど定価(giá cố định)の店ではしません。'],
+['mua','ムア','買う','Em mua cái này.','エム ムア カイ ナイ','これを買います。','mưa(雨)と間違えやすい!u は唇を丸め、ư は横に引きます。'],
+['cái này','カイ ナイ','これ','Cho tôi xem cái này.','チョー トイ セム カイ ナイ','これを見せてください。','cái は物につける言葉。指さして cái này と言えば通じます。'],
+['cái kia','カイ キア','あれ','Cái kia đẹp quá.','カイ キア デップ クワー','あれはとてもきれい。','này(これ)、đó(それ)、kia(あれ)。日本語の「こそあ」と同じ3段階です。'],
+['áo','アオ','服・シャツ','Áo này có cỡ to không?','アオ ナイ コー コー トー ホン','この服は大きいサイズがありますか?','民族衣装 áo dài(アオザイ)の áo も同じ「服」です。'],
+['to / nhỏ','トー / ニョー','大きい / 小さい','Có cỡ nhỏ hơn không?','コー コー ニョー ホン ホン','もっと小さいサイズはありますか?','hơn を付けると「もっと〜」。to hơn は「もっと大きい」。'],
+['nghìn','ンギン','千(ドン)','Năm mươi nghìn đồng.','ナム ムオイ ンギン ドン','5万ドン。','ドンは桁が大きいので、値段は nghìn(千)単位で言います。50万ドン札と2万ドン札は色が似ているので注意。']]),
+chatT:'会話:市場で服を買う',chatL:'若い客(em)が、年上の女性の店員(chị)と値段交渉します。',who:['客','店'],chat:[
+[0,'Chị ơi, cái áo này bao nhiêu tiền?','チ オイ カイ アオ ナイ バオ ニエウ ティエン','すみません、このシャツはいくらですか?'],
+[1,'Ba trăm nghìn em ạ.','バー チャム ンギン エム ア','30万ドンですよ。'],
+[0,'Đắt quá! Bớt cho em được không ạ?','ダッ クワー ボッ チョー エム ドゥオック ホン ア','高い!まけてもらえませんか?'],
+[1,'Hai trăm năm mươi nghìn nhé.','ハイ チャム ナム ムオイ ンギン ニェ','25万ドンでどう?'],
+[0,'Có cỡ to hơn không chị?','コー コー トー ホン ホン チ','もっと大きいサイズはありますか?'],
+[1,'Có, đây em.','コー ダイ エム','あるよ、はいどうぞ。'],
+[0,'Vâng, em mua cái này.','ヴァン エム ムア カイ ナイ','はい、これを買います。']],
+note:'<b>文化メモ</b> 市場では最初の値段から2〜3割下がることもあります。断られても笑顔でOK。買わないときは「Em cảm ơn chị(ありがとう)」と言って離れましょう。',
+bl:[['Cái này bao ___ tiền?','nhiêu',['nhiêu','nhiều','nhé','nhỏ'],'これはいくらですか?'],['___ quá! Bớt được không?','Đắt',['Đắt','Đi','Đây','Đã'],'高すぎる!まけてもらえますか?'],['Em ___ cái này.','mua',['mua','mưa','múa','màu'],'これを買います。'],['Có cỡ to ___ không?','hơn',['hơn','hôn','hồn','hớn'],'もっと大きいサイズはありますか?']]},
+{id:'dilai',ja:'交通',vi:'Đi lại',lead:'タクシーやバイクタクシーで目的地へ。道案内の言葉も覚えましょう。',words:mk([
+['ở đâu?','オー ダウ','どこですか?','Nhà vệ sinh ở đâu?','ニャー ヴェ シン オー ダウ','トイレはどこですか?','「場所 + ở đâu?」で何でも聞ける万能フレーズです。'],
+['đi','ディー','行く','Tôi muốn đi Hồ Gươm.','トイ ムオン ディー ホー グオム','ホアンキエム湖に行きたいです。','muốn は「〜したい」。Hồ Gươm はハノイ中心部の湖の通称です。'],
+['xe ôm','セー オム','バイクタクシー','Đi xe ôm có nhanh không?','ディー セー オム コー ニャイン ホン','バイクタクシーは速いですか?','ôm は「抱く」。運転手につかまって乗ることから。今は配車アプリが便利です。'],
+['taxi','タクシー','タクシー','Anh ơi, gọi taxi giúp tôi.','アイン オイ ゴイ タクシー ズップ トイ','タクシーを呼んでもらえますか。','配車アプリ(Grab など)なら値段が先に決まるので安心です。'],
+['sân bay','サン バイ','空港','Cho tôi ra sân bay.','チョー トイ ザー サン バイ','空港までお願いします。','ハノイの空港は Nội Bài(ノイバイ)、ホーチミンは Tân Sơn Nhất です。'],
+['khách sạn','カック サン','ホテル','Khách sạn của tôi ở gần đây.','カック サン クア トイ オー ガン ダイ','私のホテルはこの近くです。','住所は「番地 + 通りの名前」の順。画面で見せるのが確実です。'],
+['rẽ trái','ゼー チャイ','左に曲がる','Đến ngã tư thì rẽ trái.','デン ンガー トゥー ティー ゼー チャイ','交差点で左に曲がって。','ngã tư は「十字路」。tư は「4」の意味です。'],
+['rẽ phải','ゼー ファイ','右に曲がる','Rẽ phải ở đây nhé.','ゼー ファイ オー ダイ ニェ','ここで右に曲がってね。','phải には「右」と「正しい・〜しなければ」の意味があります。'],
+['đi thẳng','ディー タン','まっすぐ行く','Anh cứ đi thẳng.','アイン クー ディー タン','そのまままっすぐ行ってください。','cứ は「そのまま〜し続ける」。'],
+['dừng ở đây','ズン オー ダイ','ここで止めて','Dừng ở đây nhé, anh.','ズン オー ダイ ニェ アイン','ここで止めてくださいね。','バイクがとても多いので、降りるときは必ず後ろを確認しましょう。'],
+['xa / gần','サー / ガン','遠い / 近い','Có xa không?','コー サー ホン','遠いですか?','có 〜 không? の形で「〜ですか?」。答えは Xa(遠い)か Không xa(遠くない)。']]),
+chatT:'会話:タクシーでホテルへ',chatL:'旅行者が年上の男性運転手(anh)にホテルまで行ってもらいます。',who:['客','運'],chat:[
+[0,'Anh ơi, cho tôi đến khách sạn Sakura.','アイン オイ チョー トイ デン カック サン サクラ','すみません、さくらホテルまでお願いします。'],
+[1,'Khách sạn ở đâu ạ?','カック サン オー ダウ ア','ホテルはどこですか?'],
+[0,'Ở phố Kim Mã. Có xa không anh?','オー フォー キム マー コー サー ホン アイン','キムマー通りです。遠いですか?'],
+[1,'Không xa, khoảng mười lăm phút.','ホン サー ホアン ムオイ ラム フッ','遠くないです、15分くらい。'],
+[0,'Đi thẳng, rồi rẽ trái nhé.','ディー タン ゾイ ゼー チャイ ニェ','まっすぐ行って、左に曲がってね。'],
+[0,'Dừng ở đây. Cảm ơn anh.','ズン オー ダイ カム オン アイン','ここで止めて。ありがとう。']],
+note:'<b>文化メモ</b> 道を渡るときは、バイクの流れの中を一定の速さでゆっくり歩くのがコツ。急に止まったり走ったりすると危険です。',
+bl:[['Nhà vệ sinh ở ___?','đâu',['đâu','đây','đầu','đau'],'トイレはどこですか?'],['Rẽ ___ ở đây nhé.','phải',['phải','phở','phố','phút'],'ここで右に曲がってね。'],['___ ở đây.','Dừng',['Dừng','Dùng','Đúng','Đừng'],'ここで止めて。'],['Cho tôi ra sân ___.','bay',['bay','bây','bảy','bàn'],'空港までお願いします。']]},
+{id:'congso',ja:'オフィス',vi:'Công sở',lead:'職場で毎日使う言葉と、上司・同僚との話し方。',words:mk([
+['công ty','コン ティー','会社','Tôi làm ở công ty Nhật.','トイ ラム オー コン ティー ニャッ','日本の会社で働いています。','làm は「する・働く」。làm ở 〜 で「〜で働く」。'],
+['đồng nghiệp','ドン ンギエップ','同僚','Đây là đồng nghiệp của tôi.','ダイ ラー ドン ンギエップ クア トイ','こちらは私の同僚です。','同僚どうしも年齢で anh・chị・em と呼び合います。'],
+['sếp','セップ','上司','Sếp của em là chị Hoa.','セップ クア エム ラー チ ホア','私の上司はホアさんです。','上司も「chị Hoa」のように anh/chị + 名前で呼ぶのが普通です。'],
+['cuộc họp','クオック ホップ','会議','Cuộc họp bắt đầu lúc ba giờ.','クオック ホップ バッ ダウ ルック バー ゾー','会議は3時に始まります。','lúc + 時刻 で「〜時に」。'],
+['báo cáo','バオ カオ','報告(する)','Em gửi báo cáo rồi ạ.','エム グイ バオ カオ ゾイ ア','報告書を送りました。','rồi は「もう〜した」。報告の文末によく付きます。'],
+['hôm nay','ホム ナイ','今日','Hôm nay em bận.','ホム ナイ エム バン','今日は忙しいです。','hôm qua(昨日)、hôm nay(今日)、ngày mai(明日)。'],
+['ngày mai','ンガイ マイ','明日','Hẹn gặp lại ngày mai.','ヘン ガップ ライ ンガイ マイ','また明日。','退勤時の定番あいさつにもなります。'],
+['xong','ソン','終わる・完了','Em làm xong rồi ạ.','エム ラム ソン ゾイ ア','終わりました。','làm xong(やり終える)、ăn xong(食べ終える)のように使えます。'],
+['làm ơn','ラム オン','〜してください','Làm ơn gửi email cho tôi.','ラム オン グイ イーメール チョー トイ','メールを送ってください。','丁寧なお願い。親しい同僚には文末に nhé を付ける方が自然です。'],
+['nghỉ trưa','ンギー チュア','昼休み','Chúng ta nghỉ trưa nhé.','チュン ター ンギー チュア ニェ','お昼休みにしましょう。','昼休みに机や床で昼寝をする人も多く、静かに過ごすのがマナーです。'],
+['vất vả','ヴァッ ヴァー','大変・お疲れさま','Hôm nay anh vất vả quá.','ホム ナイ アイン ヴァッ ヴァー クワー','今日は本当にお疲れさまでした。','日本の「お疲れさま」ほど毎日の決まり文句ではなく、本当に大変だった人へのねぎらいです。']]),
+chatT:'会話:上司への報告',chatL:'田中さん(em)が上司のホアさん(chị)に報告します。',who:['田','ホ'],chat:[
+[0,'Chào chị Hoa ạ. Em gửi báo cáo cho chị rồi ạ.','チャオ チ ホア ア エム グイ バオ カオ チョー チ ゾイ ア','ホアさん、お疲れさまです。報告書をお送りしました。'],
+[1,'Cảm ơn em. Cuộc họp chiều nay mấy giờ nhỉ?','カム オン エム クオック ホップ チエウ ナイ マイ ゾー ニー','ありがとう。今日の午後の会議は何時だっけ?'],
+[0,'Dạ, ba giờ chiều ạ.','ザ バー ゾー チエウ ア','はい、午後3時です。'],
+[1,'Ừ, em chuẩn bị tài liệu giúp chị nhé.','ウー エム チュアン ビ タイ リエウ ズップ チ ニェ','うん、資料の準備をお願いね。'],
+[0,'Vâng ạ. Em sẽ làm xong trước hai giờ.','ヴァン ア エム セー ラム ソン チュオック ハイ ゾー','承知しました。2時までに終わらせます。']],
+note:'<b>文化メモ</b> 役職名(部長・課長)で呼ぶのは正式な場面だけ。返事の「Vâng ạ / Dạ」は「承知しました」の感覚です。',
+bl:[['Em làm ___ rồi ạ.','xong',['xong','xanh','sông','sống'],'終わりました。'],['Cuộc ___ bắt đầu lúc ba giờ.','họp',['họp','hộp','hợp','hóp'],'会議は3時に始まります。'],['Em gửi báo ___ rồi ạ.','cáo',['cáo','cao','cáu','cạo'],'報告書を送りました。'],['Sếp của em là ___ Hoa.','chị',['chị','chỉ','chì','chi'],'私の上司はホアさんです。']]}];
+let tcur='aisatsu';try{const v=localStorage.getItem('vj-topic');if(T.some(t=>t.id===v))tcur=v}catch(e){}
+const tchips=document.getElementById('tchips');
+const drawTopic=()=>{const t=T.find(x=>x.id===tcur);tchips.innerHTML=T.map(x=>`<button aria-pressed="${x.id===tcur}" data-t="${x.id}">${x.ja}</button>`).join('');
+document.getElementById('th1').innerHTML=`${t.ja} <span class="vi">${t.vi}</span>`;document.getElementById('tlead').textContent=t.lead;
+document.getElementById('words').innerHTML=t.words.map(w=>`<div class="panel word">${say(w.vi)}<div><div class="line">${rb(w.vi,w.k)}</div><div class="ja">${w.ja}</div></div></div>`).join('');
+document.getElementById('chath').textContent=t.chatT;document.getElementById('chatlead').textContent=t.chatL;
+document.getElementById('chat').innerHTML=t.chat.map(c=>`<div class="msg ${c[0]?'r':''}"><div class="av" style="background:${c[0]?'var(--t1)':'var(--red)'}">${t.who[c[0]]}</div><div class="bub"><div class="line">${rb(c[1],c[2])}</div><div class="ja">${c[3]}</div><button data-say="${esc(c[1])}">▶ 聞く</button></div></div>`).join('');
+document.getElementById('tnote').innerHTML=t.note;document.getElementById('greetx').hidden=t.id!=='aisatsu'};
+tchips.onclick=e=>{const b=e.target.closest('button');if(b){tcur=b.dataset.t;try{localStorage.setItem('vj-topic',tcur)}catch(e){}drawTopic()}};
+document.getElementById('playall').onclick=()=>{const ch=T.find(x=>x.id===tcur).chat;let i=0;const nx=()=>{if(i<ch.length)speak(ch[i++][1],nx)};nx()};
+document.getElementById('tnext').onclick=()=>{dname=T.find(x=>x.id===tcur).ja;ci=0;drawDeck();drawCard();location.hash='card'};
+T.forEach(t=>{t.words.forEach(w=>{rb(w.vi,w.k);rb(w.ex,w.exk)});t.chat.forEach(c=>rb(c[1],c[2]))});drawTopic();
+const P=[['anh','アイン','少し年上の男性(兄・先輩)','em'],['chị','チ','少し年上の女性(姉・先輩)','em'],['em','エム','年下の人(男女とも)','anh / chị'],['bạn','バン','同年代の友達','tôi / mình'],['cô','コー','母親世代の女性・女性の先生','cháu / em'],['chú','チュー','父より年下くらいの男性','cháu'],['ông','オン','祖父世代の男性','cháu'],['bà','バー','祖母世代の女性','cháu']];
+document.getElementById('pron').innerHTML=P.map(p=>`<tr><td class="v"><span class="ex">${say(p[0])}<span class="line" style="font-size:20px">${rb(p[0],p[1])}</span></span></td><td>${p[2]}</td><td class="vi"><b>${p[3]}</b></td></tr>`).join('');
+const LD=[['カジュアル','Chào bạn.','チャオ バン','友達に',25],['ふつう','Chào anh.','チャオ アイン','少し年上の男性に',50],['丁寧','Em chào anh ạ.','エム チャオ アイン ア','先輩・上司に',75],['とても丁寧','Cháu chào ông ạ.','チャウ チャオ オン ア','おじいさん世代に',100]];
+document.getElementById('ladder').innerHTML=LD.map(l=>`<div class="step"><div class="lv">${l[0]}<div class="bar" style="width:${l[4]}%"></div></div><div><div class="line">${rb(l[1],l[2])}</div><div class="small">${l[3]}</div></div>${say(l[1])}</div>`).join('');
+
+/* furigana toggle */
+const kb=document.getElementById('kana');
+let kanaOn=true;try{kanaOn=localStorage.getItem('vj-kana')!=='0'}catch(e){}
+const setK=()=>{document.body.classList.toggle('nokana',!kanaOn);kb.setAttribute('aria-pressed',kanaOn);kb.textContent='ふりがな '+(kanaOn?'ON':'OFF')};
+kb.onclick=()=>{kanaOn=!kanaOn;try{localStorage.setItem('vj-kana',kanaOn?'1':'0')}catch(e){}setK()};setK();
+
+/* tone reader */
+const rin=document.getElementById('rin');
+const read=()=>{const ws=rin.value.trim().split(/\s+/).filter(w=>clean(w));document.getElementById('rout').innerHTML=ws.length?ws.map(w=>{const t=toneOf(w);return `<div class="syl c${t}"><b>${esc(clean(w))}</b><span>${esc(KANA[clean(w)]||'—')}</span><span style="color:inherit;font-weight:700">${TN[t].vi}・${TN[t].ja}</span></div>`}).join(''):'<p class="small">ベトナム語を入力してください。</p>'};
+document.getElementById('rgo').onclick=read;rin.addEventListener('keydown',e=>{if(e.key==='Enter')read()});
+document.getElementById('rsay').onclick=()=>speak(rin.value);
+
+/* flashcards */
+const DK={};T.forEach(t=>DK[t.ja]=t.words);DK['人の呼び方']=P.map(p=>({vi:p[0],k:p[1],ja:p[2],ex:`Chào ${p[0]}.`,exk:`チャオ ${p[1]}`,exj:`(${p[2].replace(/\(.*\)/,'')}に)こんにちは。`,note:`相手を ${p[0]} と呼ぶとき、自分のことは ${p[3]} と言います。`}));
+let dname='あいさつ',ci=0,got={};
+try{got=JSON.parse(localStorage.getItem('vj-got')||'{}')||{}}catch(e){got={}}
+const fc=document.getElementById('fc');
+const deckEl=document.getElementById('deck');
+const drawDeck=()=>{deckEl.innerHTML=Object.keys(DK).map(n=>`<button aria-pressed="${n===dname}" data-d="${n}">${n}(${DK[n].length})</button>`).join('')};
+const drawCard=()=>{const d=DK[dname],c=d[ci];fc.classList.remove('flip');fc.innerHTML=`<div class="face front">${say(c.vi)}<div class="line">${rb(c.vi,c.k)}</div><div class="hint">押して裏返す</div></div><div class="face back"><div class="lab">意味</div><div class="m">${c.ja}</div><div class="lab">例文</div><div style="display:flex;gap:10px;align-items:center">${say(c.ex)}<div><div class="line">${rb(c.ex,c.exk)}</div><div class="small">${c.exj}</div></div></div><div class="note" style="margin:auto 0 0"><b>文化メモ</b> ${c.note}</div></div>`;const n=d.filter(x=>got[x.vi]).length;document.getElementById('ccount').textContent=`${ci+1} / ${d.length}・覚えた ${n}`;document.getElementById('pbar').style.width=n/d.length*100+'%'};
+deckEl.onclick=e=>{const b=e.target.closest('button');if(b){dname=b.dataset.d;ci=0;drawDeck();drawCard()}};
+fc.onclick=e=>{if(!e.target.closest('[data-say]'))fc.classList.toggle('flip')};
+fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fc.classList.toggle('flip')}};
+const mv=s=>{const n=DK[dname].length;ci=(ci+s+n)%n;drawCard()};
+document.getElementById('cprev').onclick=()=>mv(-1);
+document.getElementById('cagain').onclick=()=>{delete got[DK[dname][ci].vi];save();mv(1)};
+document.getElementById('cgot').onclick=()=>{got[DK[dname][ci].vi]=1;save();mv(1)};
+const save=()=>{try{localStorage.setItem('vj-got',JSON.stringify(got))}catch(e){}};
+document.addEventListener('keydown',e=>{if(location.hash!=='#card'||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
+drawDeck();drawCard();
+
+/* game */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PQ=[['会社の5歳年上の男性の先輩を呼ぶと?','anh'],['少し年上の女性の店員さんを呼ぶと?','chị'],['年下の後輩を呼ぶと?','em'],['友達のおばあさんを呼ぶと?','bà'],['相手を anh と呼ぶとき、自分は?','em'],['同い年の友達を呼ぶと?','bạn']];
+let gt='all';
+const make=()=>{const qs=[],ts=gt==='all'?T:T.filter(t=>t.id===gt),pool=ts.flatMap(t=>t.words),BL=ts.flatMap(t=>t.bl),sw=shuf(pool);G0pool=pool;
+for(let i=0;i<3;i++)qs.push({t:'listen',w:sw[i]});
+for(let i=3;i<5;i++)qs.push({t:'mean',w:sw[i]});
+shuf(BL).slice(0,2).forEach(b=>qs.push({t:'blank',b}));
+shuf(TN.map((t,i)=>i)).slice(0,1).forEach(i=>qs.push({t:'tone',i}));
+shuf(PQ).slice(0,2).forEach(p=>qs.push({t:'pron',p}));
+return shuf(qs)};
+let G0pool=[];
+let G;
+const gbox=document.getElementById('gbox');
+const newGame=()=>{document.getElementById('gtop').innerHTML=[['all','全テーマ'],...T.map(t=>[t.id,t.ja])].map(x=>`<button aria-pressed="${x[0]===gt}" data-g="${x[0]}">${x[1]}</button>`).join('');G={qs:make(),i:0,sc:0,st:0,best:0,res:[],lock:false};drawQ()};
+const hud=()=>{document.getElementById('gsc').textContent=G.sc+'点';document.getElementById('gst').textContent='連続 '+G.st;document.getElementById('gdots').innerHTML=G.qs.map((q,i)=>`<i class="${G.res[i]===true?'y':G.res[i]===false?'n':i===G.i?'c':''}"></i>`).join('')};
+const drawQ=()=>{hud();if(G.i>=G.qs.length)return end();const q=G.qs[G.i];let kind,prompt,body='',opts,ans,cls='',expl;
+if(q.t==='listen'){kind='聞き取り';prompt='音声を聞いて意味を選ぼう';body=`${say(q.w.vi)}<div class="small" style="margin-top:8px"><button class="small" id="hint" style="text-decoration:underline">文字を見る</button></div><div class="line" id="hw" hidden>${rb(q.w.vi,q.w.k)}</div>`;ans=q.w.ja;opts=shuf([ans,...shuf([...new Set(G0pool.filter(x=>x!==q.w&&x.ja!==q.w.ja).map(x=>x.ja))]).slice(0,3)]);expl=`${q.w.vi} = ${q.w.ja}`;setTimeout(()=>speak(q.w.vi),250)}
+else if(q.t==='mean'){kind='意味';prompt='この言葉の意味は?';body=`<div class="line">${rb(q.w.vi,q.w.k)}</div>`;ans=q.w.ja;opts=shuf([ans,...shuf([...new Set(G0pool.filter(x=>x!==q.w&&x.ja!==q.w.ja).map(x=>x.ja))]).slice(0,3)]);expl=q.w.note}
+else if(q.t==='blank'){kind='穴うめ';prompt=q.b[3];body=`<div class="line vi">${esc(q.b[0]).replace('___','<span style="border-bottom:3px solid var(--red);padding:0 .6em">?</span>')}</div>`;ans=q.b[1];opts=shuf(q.b[2]);cls='vi';expl='正解: '+q.b[0].replace('___',q.b[1])}
+else if(q.t==='tone'){const t=TN[q.i];kind='声調';prompt='この音節の声調はどれ?';body=`<div class="line c${q.i}">${t.ex}</div>${say(t.ex)}`;ans=t.vi+'('+t.ja+')';opts=shuf([ans,...shuf(TN.filter(x=>x!==t)).slice(0,3).map(x=>x.vi+'('+x.ja+')')]);expl=`${t.ex}「${t.m}」: ${t.tip}`}
+else{kind='呼び方';prompt=q.p[0];ans=q.p[1];opts=shuf([ans,...shuf(P.map(p=>p[0]).filter(x=>x!==ans)).slice(0,3)]);cls='vi';const r=P.find(p=>p[0]===ans);expl=`${ans}: ${r[2]}。自分は ${r[3]}。`}
+G.cur={ans,expl};G.lock=false;
+gbox.innerHTML=`<div class="q"><div class="kind">${kind}・${G.i+1}問目</div><div class="prompt">${prompt}</div>${body}<div class="opts">${opts.map(o=>`<button class="${cls}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+const h=document.getElementById('hint');if(h)h.onclick=()=>{document.getElementById('hw').hidden=false;h.remove()}};
+gbox.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b&&G&&!G.lock){G.lock=true;const ok=b.dataset.o===G.cur.ans;G.res[G.i]=ok;
+gbox.querySelectorAll('[data-o]').forEach(x=>{if(x.dataset.o===G.cur.ans)x.classList.add('ok')});
+if(ok){G.st++;G.best=Math.max(G.best,G.st);G.sc+=10+(G.st>=3?5:0)}else{G.st=0;b.classList.add('ng')}
+document.getElementById('fb').innerHTML=`<b style="color:${ok?'var(--ok)':'var(--ng)'}">${ok?(G.st>=3?'正解!連続ボーナス +5':'正解!'):'おしい!'}</b> ${esc(G.cur.expl)}<div style="margin-top:10px"><button class="pill" id="nx">${G.i+1<G.qs.length?'次へ':'結果を見る'}</button></div>`;
+hud();document.getElementById('nx').onclick=()=>{G.i++;drawQ()};document.getElementById('nx').focus()}
+if(e.target.id==='again')newGame()});
+document.getElementById('gtop').onclick=e=>{const b=e.target.closest('button');if(b){gt=b.dataset.g;newGame()}};
+const end=()=>{const right=G.res.filter(Boolean).length;let best=0;try{best=+localStorage.getItem('vj-best')||0;if(G.sc>best)localStorage.setItem('vj-best',G.sc)}catch(e){}
+const msg=right>=9?'Giỏi quá!(すごい!)':right>=6?'Tốt lắm!(よくできました!)':'Cố lên!(がんばって!)';
+gbox.innerHTML=`<div class="q end"><div class="kind">結果</div><div class="score">${G.sc}</div><p>10問中 ${right}問正解・最高連続 ${G.best}<br>${G.sc>best?'自己ベスト更新!':'自己ベスト '+best+'点'}</p><p class="vi" style="font-size:24px;font-weight:800">${msg}</p><button class="pill" id="again">もう一度挑戦</button></div>`};
+newGame();
+
+/* routing */
+const VIEWS=['seicho','moji','tema','card','game'];
+const route=()=>{let h=location.hash.slice(1);if(!VIEWS.includes(h))h='seicho';VIEWS.forEach(v=>document.getElementById('v-'+v).hidden=v!==h);document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));document.querySelectorAll('#nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));try{speechSynthesis.cancel()}catch(e){}};
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();read();
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
